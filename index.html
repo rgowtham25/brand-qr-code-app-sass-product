@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branded QR Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Control Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i data-lucide="qr-code" class="brand-icon"></i>
+                <h1>QR Studio</h1>
+            </div>
+
+            <div class="controls">
+                <!-- Content Section -->
+                <div class="control-group">
+                    <label for="urlInput">Enter URL or Text</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="link" class="input-icon"></i>
+                        <input type="text" id="urlInput" placeholder="https://example.com" value="https://google.com">
+                    </div>
+                </div>
+
+                <!-- Customization Section -->
+                <div class="control-group">
+                    <h2>Customization</h2>
+
+                    <div class="color-pickers">
+                        <div class="color-control">
+                            <label>Foreground</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="fgColor" value="#000000">
+                                <span class="color-hex">#000000</span>
+                            </div>
+                        </div>
+                        <div class="color-control">
+                            <label>Background</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="bgColor" value="#ffffff">
+                                <span class="color-hex">#FFFFFF</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logo Section -->
+                <div class="control-group">
+                    <h2>Logo</h2>
+                    <div class="file-upload">
+                        <input type="file" id="logoInput" accept="image/*">
+                        <label for="logoInput" class="upload-btn">
+                            <i data-lucide="upload-cloud"></i>
+                            <span>Upload Organization Logo</span>
+                        </label>
+                        <div id="fileInfo" class="file-info hidden">
+                            <span id="fileName">logo.png</span>
+                            <button id="removeLogo" class="icon-btn"><i data-lucide="x"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action -->
+                <button id="generateBtn" class="primary-btn">
+                    <i data-lucide="refresh-cw"></i> Update QR
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Preview Area -->
+        <main class="preview-area">
+            <header class="top-bar">
+                <div class="user-menu">
+                    <button class="ghost-btn">Login</button>
+                    <button class="secondary-btn">Sign Up</button>
+                </div>
+            </header>
+
+            <div class="preview-card">
+                <div class="canvas-container">
+                    <canvas id="qrCanvas"></canvas>
+                </div>
+
+                <div class="download-actions">
+                    <button id="saveBtn" class="action-btn">
+                        <i data-lucide="save"></i> Save
+                    </button>
+                    <button id="downloadPng" class="action-btn">
+                        <i data-lucide="download"></i> PNG
+                    </button>
+                    <button id="downloadJpg" class="action-btn">
+                        <i data-lucide="image"></i> JPG
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
